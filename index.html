@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fastrack Eyewear - Trendy Sunglasses & Eyeglasses</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Custom CSS for elements that need more precise styling */
+        .hero-image {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('https://images.unsplash.com/photo-1511499767150-a48a237f0083?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1400&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 80vh;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-link::after {
+            content: '';
+            display: block;
+            width: 0;
+            height: 2px;
+            background: #000;
+            transition: width .3s;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        .color-options button {
+            transition: transform 0.2s;
+        }
+        
+        .color-options button:hover {
+            transform: scale(1.2);
+        }
+        
+        .color-options button.selected {
+            transform: scale(1.2);
+            box-shadow: 0 0 0 2px #000;
+        }
+    </style>
+</head>
+<body class="font-sans bg-gray-50">
+    <!-- Top Announcement Bar -->
+    <div class="bg-black text-white text-center py-2 px-4 text-sm">
+        <p>Free Shipping on Orders Over $50 | 30-Day Return Policy</p>
+    </div>
+    
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <!-- Logo -->
+                    <a href="#" class="flex-shrink-0 flex items-center">
+                        <span class="text-2xl font-bold text-gray-900">FASTRACK</span>
+                    </a>
+                    
+                    <!-- Desktop Navigation -->
+                    <div class="hidden md:ml-10 md:flex md:space-x-8">
+                        <a href="#" class="nav-link text-gray-900 inline-flex items-center px-1 pt-1 border-b-2 border-transparent text-sm font-medium hover:border-gray-300">Sunglasses</a>
+                        <a href="#" class="nav-link text-gray-900 inline-flex items-center px-1 pt-1 border-b-2 border-transparent text-sm font-medium hover:border-gray-300">Eyeglasses</a>
+                        <a href="#" class="nav-link text-gray-900 inline-flex items-center px-1 pt-1 border-b-2 border-transparent text-sm font-medium hover:border-gray-300">Collections</a>
+                        <a href="#" class="nav-link text-gray-900 inline-flex items-center px-1 pt-1 border-b-2 border-transparent text-sm font-medium hover:border-gray-300">Sale</a>
+                    </div>
+                </div>
+                
+                <!-- Right side icons -->
+                <div class="hidden md:ml-6 md:flex md:items-center space-x-6">
+                    <div class="relative">
+                        <input type="text" placeholder="Search..." class="border rounded-full py-1 px-4 text-sm focus:outline-none focus:ring-1 focus:ring-gray-400 w-48">
+                        <button class="absolute right-3 top-1.5 text-gray-500">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                    <a href="#" class="text-gray-700 hover:text-gray-900">
+                        <i class="far fa-user"></i>
+                    </a>
+                    <a href="#" class="text-gray-700 hover:text-gray-900">
+                        <i class="far fa-heart"></i>
+                    </a>
+                    <a href="#" class="text-gray-700 hover:text-gray-900 relative">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">0</span>
+                    </a>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <div class="-mr-2 flex items-center md:hidden">
+                    <button type="button" id="mobile-menu-button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none">
+                        <span class="sr-only">Open main menu</span>
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <div class="pt-2 pb-3 space-y-1">
+                <a href="#" class="block py-2 px-4 text-base font-medium text-gray-900 hover:bg-gray-50">Sunglasses</a>
+                <a href="#" class="block py-2 px-4 text-base font-medium text-gray-900 hover:bg-gray-50">Eyeglasses</a>
+                <a href="#" class="block py-2 px-4 text-base font-medium text-gray-900 hover:bg-gray-50">Collections</a>
+                <a href="#" class="block py-2 px-4 text-base font-medium text-gray-900 hover:bg-gray-50">Sale</a>
+            </div>
+            <div class="pt-4 pb-3 border-t border-gray-200">
+                <div class="flex items-center px-4 space-x-3">
+                    <div class="relative flex-1">
+                        <input type="text" placeholder="Search..." class="border rounded-full py-2 px-4 text-sm focus:outline-none focus:ring-1 focus:ring-gray-400 w-full">
+                        <button class="absolute right-3 top-2.5 text-gray-500">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                    <a href="#" class="text-gray-700 hover:text-gray-900">
+                        <i class="far fa-user text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-700 hover:text-gray-900">
+                        <i class="far fa-heart text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-700 hover:text-gray-900 relative">
+                        <i class="fas fa-shopping-bag text-xl"></i>
+                        <span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Carousel Section -->
+    <section class="relative overflow-hidden h-[80vh]">
+        <!-- Carousel Slides -->
+        <div class="relative h-full">
+            <!-- Slide 1 - Aviator Classic -->
+            <div class="absolute inset-0 transition-opacity duration-1000 opacity-100" data-carousel-item>
+                <div class="hero-image relative flex items-center justify-center">
+                    <div class="text-center text-white px-4 fade-in">
+                        <h1 class="text-4xl md:text-6xl font-bold mb-4">ELEVATE YOUR VISION</h1>
+                        <p class="text-xl md:text-2xl mb-8 max-w-2xl mx-auto">Premium eyewear for the discerning individual</p>
+                        <button class="bg-white text-black font-semibold py-3 px-8 rounded-full hover:bg-gray-100 transition duration-300">SHOP NOW</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 2 - Wayfarer Retro -->
+            <div class="absolute inset-0 transition-opacity duration-1000 opacity-0" data-carousel-item>
+                <div class="hero-image relative flex items-center justify-center" style="background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('https://images.unsplash.com/photo-1556306535-0f09a537f0a3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1400&q=80')">
+                    <div class="text-center text-white px-4 fade-in">
+                        <h1 class="text-4xl md:text-6xl font-bold mb-4">ICONIC STYLE, UNMATCHED COMFORT</h1>
+                        <p class="text-xl md:text-2xl mb-8 max-w-2xl mx-auto">Designed for those who demand both</p>
+                        <button class="bg-white text-black font-semibold py-3 px-8 rounded-full hover:bg-gray-100 transition duration-300">SHOP NOW</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 3 - Chronograph Pro -->
+            <div class="absolute inset-0 transition-opacity duration-1000 opacity-0" data-carousel-item>
+                <div class="hero-image relative flex items-center justify-center" style="background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('https://images.unsplash.com/photo-1523170335258-f5ed11844a49?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1400&q=80')">
+                    <div class="text-center text-white px-4 fade-in">
+                        <h1 class="text-4xl md:text-6xl font-bold mb-4">SEE THE WORLD IN STYLE</h1>
+                        <p class="text-xl md:text-2xl mb-8 max-w-2xl mx-auto">Crafted for explorers and trendsetters</p>
+                        <button class="bg-white text-black font-semibold py-3 px-8 rounded-full hover:bg-gray-100 transition duration-300">SHOP NOW</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 4 - Minimalist Classic -->
+            <div class="absolute inset-0 transition-opacity duration-1000 opacity-0" data-carousel-item>
+                <div class="hero-image relative flex items-center justify-center" style="background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('https://images.unsplash.com/photo-1542496658-e33a6d0d50f6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1400&q=80')">
+                    <div class="text-center text-white px-4 fade-in">
+                        <h1 class="text-4xl md:text-6xl font-bold mb-4">TIMELESS ELEGANCE REDEFINED</h1>
+                        <p class="text-xl md:text-2xl mb-8 max-w-2xl mx-auto">Where classic meets contemporary</p>
+                        <button class="bg-white text-black font-semibold py-3 px-8 rounded-full hover:bg-gray-100 transition duration-300">SHOP NOW</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Carousel Controls -->
+        <button type="button" class="absolute top-1/2 left-4 transform -translate-y-1/2 bg-black/30 text-white p-2 rounded-full hover:bg-black/50" data-carousel-prev>
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <button type="button" class="absolute top-1/2 right-4 transform -translate-y-1/2 bg-black/30 text-white p-2 rounded-full hover:bg-black/50" data-carousel-next>
+            <i class="fas fa-chevron-right"></i>
+        </button>
+        
+        <!-- Carousel Indicators -->
+        <div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2">
+            <button type="button" class="w-3 h-3 rounded-full bg-white" data-carousel-indicator="0" aria-current="true"></button>
+            <button type="button" class="w-3 h-3 rounded-full bg-white/50 hover:bg-white" data-carousel-indicator="1"></button>
+            <button type="button" class="w-3 h-3 rounded-full bg-white/50 hover:bg-white" data-carousel-indicator="2"></button>
+            <button type="button" class="w-3 h-3 rounded-full bg-white/50 hover:bg-white" data-carousel-indicator="3"></button>
+        </div>
+    </section>
+    
+    <!-- Categories Section -->
+    <section class="py-12 px-4">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-12">Shop By Category</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="relative group overflow-hidden rounded-lg">
+                    <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Watches" class="w-full h-64 object-cover transition duration-500 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300">
+                        <button class="bg-white text-black font-semibold py-2 px-6 rounded-full">WATCHES</button>
+                    </div>
+                    <div class="absolute bottom-4 left-4 text-white font-bold text-xl">WATCHES</div>
+                </div>
+                <div class="relative group overflow-hidden rounded-lg">
+                    <img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Aviator Sunglasses" class="w-full h-64 object-cover transition duration-500 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300">
+                        <button class="bg-white text-black font-semibold py-2 px-6 rounded-full">AVIATOR CLASSIC</button>
+                    </div>
+                    <div class="absolute bottom-4 left-4 text-white font-bold text-xl">AVIATOR</div>
+                </div>
+                <div class="relative group overflow-hidden rounded-lg">
+                    <img src="https://images.unsplash.com/photo-1556306535-0f09a537f0a3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Men's Collection" class="w-full h-64 object-cover transition duration-500 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300">
+                        <button class="bg-white text-black font-semibold py-2 px-6 rounded-full">MEN'S COLLECTION</button>
+                    </div>
+                    <div class="absolute bottom-4 left-4 text-white font-bold text-xl">MEN'S</div>
+                </div>
+                <div class="relative group overflow-hidden rounded-lg">
+                    <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Women's Collection" class="w-full h-64 object-cover transition duration-500 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300">
+                        <button class="bg-white text-black font-semibold py-2 px-6 rounded-full">WOMEN'S COLLECTION</button>
+                    </div>
+                    <div class="absolute bottom-4 left-4 text-white font-bold text-xl">WOMEN'S</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Featured Products -->
+    <section class="py-12 px-4 bg-gray-100">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-12">Featured Products</h2>
+            <div class="flex flex-col lg:flex-row gap-8">
+                <div class="lg:w-2/3 grid grid-cols-1 sm:grid-cols-2 gap-8">
+                <!-- Product 1 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden shadow-md transition duration-300">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Aviator Sunglasses" class="w-full h-64 object-cover">
+                        <div class="absolute top-2 right-2">
+                            <button class="bg-white rounded-full p-2 text-gray-700 hover:text-red-500">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                        <button class="absolute bottom-0 left-0 right-0 bg-black text-white py-2 opacity-0 hover:opacity-100 transition duration-300 w-full">QUICK VIEW</button>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-1">Aviator Classic</h3>
+                        <p class="text-gray-600 text-sm mb-2">Gold Frame • Green Lens</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold">$129.00</span>
+                            <button class="bg-black text-white rounded-full p-2 hover:bg-gray-800">
+                                <i class="fas fa-shopping-bag"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 2 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden shadow-md transition duration-300">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1556306535-0f09a537f0a3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Wayfarer Sunglasses" class="w-full h-64 object-cover">
+                        <div class="absolute top-2 right-2">
+                            <button class="bg-white rounded-full p-2 text-gray-700 hover:text-red-500">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                        <button class="absolute bottom-0 left-0 right-0 bg-black text-white py-2 opacity-0 hover:opacity-100 transition duration-300 w-full">QUICK VIEW</button>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-1">Wayfarer Retro</h3>
+                        <p class="text-gray-600 text-sm mb-2">Black Frame • Brown Lens</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold">$99.00</span>
+                            <button class="bg-black text-white rounded-full p-2 hover:bg-gray-800">
+                                <i class="fas fa-shopping-bag"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 3 - Watch -->
+                <div class="product-card bg-white rounded-lg overflow-hidden shadow-md transition duration-300">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Chronograph Watch" class="w-full h-64 object-cover">
+                        <div class="absolute top-2 right-2">
+                            <button class="bg-white rounded-full p-2 text-gray-700 hover:text-red-500">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                        <button class="absolute bottom-0 left-0 right-0 bg-black text-white py-2 opacity-0 hover:opacity-100 transition duration-300 w-full">QUICK VIEW</button>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-1">Chronograph Pro</h3>
+                        <p class="text-gray-600 text-sm mb-3">Stainless Steel • Black Dial</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold">$199.00</span>
+                            <button class="bg-black text-white rounded-full p-2 hover:bg-gray-800">
+                                <i class="fas fa-shopping-bag"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 4 - Watch -->
+                <div class="product-card bg-white rounded-lg overflow-hidden shadow-md transition duration-300">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1542496658-e33a6d0d50f6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Minimalist Watch" class="w-full h-64 object-cover">
+                        <div class="absolute top-2 right-2">
+                            <button class="bg-white rounded-full p-2 text-gray-700 hover:text-red-500">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                        <button class="absolute bottom-0 left-0 right-0 bg-black text-white py-2 opacity-0 hover:opacity-100 transition duration-300 w-full">QUICK VIEW</button>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-1">Minimalist Classic</h3>
+                        <p class="text-gray-600 text-sm mb-3">Leather Strap • Silver Case</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold">$159.00</span>
+                            <button class="bg-black text-white rounded-full p-2 hover:bg-gray-800">
+                                <i class="fas fa-shopping-bag"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+                </div>
+                
+                <!-- Color & Size Picker -->
+                <div class="lg:w-1/3 bg-white p-6 rounded-lg shadow-md sticky top-4 h-fit">
+                    <h3 class="text-xl font-bold mb-4">Customize Your Selection</h3>
+                    
+                    <div class="mb-6">
+                        <h4 class="font-semibold mb-3">Color Options</h4>
+                        <div class="flex flex-wrap gap-3">
+                            <button class="w-10 h-10 rounded-full bg-black border-2 border-gray-300 focus:ring-2 focus:ring-gray-400 selected"></button>
+                            <button class="w-10 h-10 rounded-full bg-gray-600 border-2 border-gray-300 focus:ring-2 focus:ring-gray-400"></button>
+                            <button class="w-10 h-10 rounded-full bg-blue-800 border-2 border-gray-300 focus:ring-2 focus:ring-gray-400"></button>
+                            <button class="w-10 h-10 rounded-full bg-rose-600 border-2 border-gray-300 focus:ring-2 focus:ring-gray-400"></button>
+                            <button class="w-10 h-10 rounded-full bg-green-600 border-2 border-gray-300 focus:ring-2 focus:ring-gray-400"></button>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <h4 class="font-semibold mb-3">Size</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <button class="px-4 py-2 border rounded-md hover:bg-black hover:text-white transition">Small</button>
+                            <button class="px-4 py-2 border rounded-md bg-black text-white">Medium</button>
+                            <button class="px-4 py-2 border rounded-md hover:bg-black hover:text-white transition">Large</button>
+                            <button class="px-4 py-2 border rounded-md hover:bg-black hover:text-white transition">XL</button>
+                        </div>
+                    </div>
+                    
+                    <button class="w-full bg-black text-white font-semibold py-3 px-6 rounded-full hover:bg-gray-800 transition duration-300">
+                        ADD TO CART - $129.00
+                    </button>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <button class="border-2 border-black text-black font-semibold py-3 px-8 rounded-full hover:bg-black hover:text-white transition duration-300">VIEW ALL PRODUCTS</button>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Banner Section -->
+    <section class="py-16 px-4 bg-black text-white">
+        <div class="max-w-7xl mx-auto text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6">JOIN THE FASTRACK CLUB</h2>
+            <p class="text-lg md:text-xl mb-8 max-w-3xl mx-auto">Sign up for our newsletter and get 15% off your first order plus exclusive access to new collections and special offers.</p>
+            <div class="max-w-md mx-auto flex">
+                <input type="email" placeholder="Your email address" class="flex-grow py-3 px-4 rounded-l-full focus:outline-none text-black">
+                <button class="bg-white text-black font-semibold py-3 px-6 rounded-r-full hover:bg-gray-200 transition duration-300">SUBSCRIBE</button>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Testimonials -->
+    <section class="py-16 px-4">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-12">What Our Customers Say</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <div class="flex items-center mb-4">
+                        <div class="text-yellow-400 text-xl">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">"The quality of these sunglasses is amazing! I've had mine for over a year and they still look brand new. Definitely worth the investment."</p>
+                    <div class="flex items-center">
+                        <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="Sarah J." class="w-10 h-10 rounded-full mr-3">
+                        <div>
+                            <h4 class="font-semibold">Sarah J.</h4>
+                            <p class="text-gray-500 text-sm">Verified Buyer</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <div class="flex items-center mb-4">
+                        <div class="text-yellow-400 text-xl">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">"I love how lightweight and comfortable these glasses are. The style is perfect for my face shape and I get compliments every time I wear them!"</p>
+                    <div class="flex items-center">
+                        <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Michael T." class="w-10 h-10 rounded-full mr-3">
+                        <div>
+                            <h4 class="font-semibold">Michael T.</h4>
+                            <p class="text-gray-500 text-sm">Verified Buyer</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <div class="flex items-center mb-4">
+                        <div class="text-yellow-400 text-xl">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">"Fast shipping and excellent customer service. My glasses arrived in perfect condition and the case they came with is really high quality too."</p>
+                    <div class="flex items-center">
+                        <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Jessica L." class="w-10 h-10 rounded-full mr-3">
+                        <div>
+                            <h4 class="font-semibold">Jessica L.</h4>
+                            <p class="text-gray-500 text-sm">Verified Buyer</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white pt-12 pb-6 px-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">FASTRACK</h3>
+                    <p class="text-gray-400 mb-4">Trendy eyewear for the bold and adventurous. Quality sunglasses and eyeglasses for every style.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-pinterest-p"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold text-lg mb-4">SHOP</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">All Sunglasses</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Men's Collection</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Women's Collection</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">New Arrivals</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Best Sellers</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold text-lg mb-4">CUSTOMER SERVICE</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Contact Us</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">FAQs</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Shipping & Returns</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Size Guide</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold text-lg mb-4">CONTACT</h4>
+                    <address class="text-gray-400 not-italic">
+                        <p class="mb-2">123 Fashion Street</p>
+                        <p class="mb-2">New York, NY 10001</p>
+                        <p class="mb-2">United States</p>
+                        <p class="mb-2">Email: info@fastrackeyewear.com</p>
+                        <p>Phone: (123) 456-7890</p>
+                    </address>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-6 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 text-sm mb-4 md:mb-0">© 2023 Fastrack Eyewear. All rights reserved.</p>
+                <div class="flex space-x-6">
+                    <img src="https://via.placeholder.com/40x25" alt="Visa" class="h-6">
+                    <img src="https://via.placeholder.com/40x25" alt="Mastercard" class="h-6">
+                    <img src="https://via.placeholder.com/40x25" alt="Amex" class="h-6">
+                    <img src="https://via.placeholder.com/40x25" alt="PayPal" class="h-6">
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Product quick view (simplified for demo)
+        const quickViewButtons = document.querySelectorAll('[class*="QUICK VIEW"]');
+        
+        quickViewButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                alert('Quick view feature would show product details here!');
+            });
+        });
+        
+        // Newsletter form submission
+        const newsletterForm = document.querySelector('footer form');
+        if(newsletterForm) {
+            newsletterForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('Thank you for subscribing to our newsletter!');
+                e.target.reset();
+            });
+        }
+        
+        // Color and size selection
+        document.querySelectorAll('.color-options button, .flex-wrap button').forEach(button => {
+            button.addEventListener('click', function() {
+                // Check if it's a color or size button
+                if(this.parentElement.classList.contains('color-options') || 
+                   this.parentElement.classList.contains('flex-wrap')) {
+                    // Remove selected class from siblings
+                    this.parentElement.querySelectorAll('button').forEach(btn => {
+                        btn.classList.remove('selected', 'bg-black', 'text-white');
+                    });
+                    // Add selected class to clicked button
+                    if(this.parentElement.classList.contains('flex-wrap')) {
+                        this.classList.add('bg-black', 'text-white');
+                    } else {
+                        this.classList.add('selected');
+                    }
+                }
+            });
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Carousel functionality
+        const carouselItems = document.querySelectorAll('[data-carousel-item]');
+        const indicators = document.querySelectorAll('[data-carousel-indicator]');
+        let currentIndex = 0;
+
+        function showSlide(index) {
+            // Hide all slides
+            carouselItems.forEach(item => item.classList.add('opacity-0'));
+            carouselItems.forEach(item => item.classList.remove('opacity-100'));
+            
+            // Show selected slide
+            carouselItems[index].classList.remove('opacity-0');
+            carouselItems[index].classList.add('opacity-100');
+            
+            // Update indicators
+            indicators.forEach(indicator => indicator.classList.replace('bg-white', 'bg-white/50'));
+            indicators[index].classList.replace('bg-white/50', 'bg-white');
+            
+            currentIndex = index;
+        }
+
+        // Auto-rotate slides every 5 seconds
+        let slideInterval = setInterval(() => {
+            const nextIndex = (currentIndex + 1) % carouselItems.length;
+            showSlide(nextIndex);
+        }, 5000);
+
+        // Manual controls
+        document.querySelector('[data-carousel-prev]').addEventListener('click', () => {
+            clearInterval(slideInterval);
+            const prevIndex = (currentIndex - 1 + carouselItems.length) % carouselItems.length;
+            showSlide(prevIndex);
+            slideInterval = setInterval(() => {
+                const nextIndex = (currentIndex + 1) % carouselItems.length;
+                showSlide(nextIndex);
+            }, 5000);
+        });
+
+        document.querySelector('[data-carousel-next]').addEventListener('click', () => {
+            clearInterval(slideInterval);
+            const nextIndex = (currentIndex + 1) % carouselItems.length;
+            showSlide(nextIndex);
+            slideInterval = setInterval(() => {
+                const nextIndex = (currentIndex + 1) % carouselItems.length;
+                showSlide(nextIndex);
+            }, 5000);
+        });
+
+        // Indicator controls
+        indicators.forEach((indicator, index) => {
+            indicator.addEventListener('click', () => {
+                clearInterval(slideInterval);
+                showSlide(index);
+                slideInterval = setInterval(() => {
+                    const nextIndex = (currentIndex + 1) % carouselItems.length;
+                    showSlide(nextIndex);
+                }, 5000);
+            });
+        });
+    </script>
+</body>
+</html>
